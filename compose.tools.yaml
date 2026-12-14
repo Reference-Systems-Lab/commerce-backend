@@ -26,7 +26,7 @@ services:
   # Compares the spec with the base branch's copy, which scripts/check-spec.sh mounts at /base.
   oasdiff:
     <<: *tool
-    image: tufin/oasdiff:v1.35.0@sha256:82b1840a77335562bb11ce95f77ad31745a0c6f3a770929333ed1c5ef466e400
+    image: tufin/oasdiff:v1.42.0@sha256:e40b7fc48900e9d25da18a3dfe0d81b6df2ffa15f3e118b93ee75292ce3b7f6e
 
   # The Go analysers read the module cache read-only (make lint downloads it first) and never fetch.
   golangci-lint:
@@ -46,14 +46,14 @@ services:
 
   go-arch-lint:
     <<: *tool
-    image: fe3dback/go-arch-lint:release-v1.19.1@sha256:77745ca3093a10f8030ff6899fe41b1d6df394c08c249ae90579170003c66b18
+    image: fe3dback/go-arch-lint:release-v1.19.3@sha256:fc023b18324859aa33959beb7073466fe7d743c3aec6c6a764dbee217f801dba
     tmpfs: *gotmp
     environment: *goenv
     volumes: *gomod
 
   hadolint:
     <<: *tool
-    image: hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+    image: hadolint/hadolint:v2.16.1@sha256:e34c5043282e5d76212d5aff8e0cf002fb9348d6ccf19bd487b4a4675a16ff6d
     entrypoint: ["/bin/hadolint"]
 
   actionlint:
